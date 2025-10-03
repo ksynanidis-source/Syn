@@ -1,0 +1,1236 @@
+<!DOCTYPE html><html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Σύστημα Παρακολούθησης Υδατικού Ισοζυγίου - Σιδηρόκαστρο</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Roboto', sans-serif; }
+        .material-elevation-1 { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .material-elevation-2 { box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+        .material-elevation-3 { box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'material-blue': '#1976D2',
+                        'material-blue-light': '#42A5F5',
+                        'material-blue-dark': '#1565C0',
+                        'material-grey': '#F5F5F5',
+                        'material-grey-dark': '#424242'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-material-grey">
+
+<div id="header" class="bg-white material-elevation-2 border-b border-gray-200">
+    <div class="px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="w-10 h-10 bg-material-blue rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-water text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-medium text-gray-900">Σύστημα Παρακολούθησης Υδατικού Ισοζυγίου</h1>
+                    <p class="text-sm text-gray-600">ΤΟΕΒ Σιδηροκάστρου, Ελλάδα</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="text-sm font-medium text-gray-900">Τελευταία Ενημέρωση</p>
+                    <p class="text-xs text-gray-600">29.09.2025 23:59:11</p>
+                </div>
+                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-check text-green-600 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="main-dashboard" class="p-6">
+    <div class="grid grid-cols-12 gap-6">
+        
+        <div id="sidebar" class="col-span-3">
+    <div class="bg-white rounded-lg material-elevation-1 p-6">
+        <h2 class="text-lg font-medium text-gray-900 mb-6">Επιλογή Αντλιοστασίου</h2>
+        
+        <div class="space-y-3 mb-6">
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A1">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A1
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A2">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A2
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A3">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A3
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A4">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A4
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-material-blue text-white font-medium" data-station="A5">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A5
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A6">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A6
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="A7">
+                <i class="fa-solid fa-water mr-3"></i>Αντλιοστάσιο A7
+            </button>
+            <button class="pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium" data-station="ALL">
+                <i class="fa-solid fa-water mr-3"></i>Σύνολο Αντλιοστασίων
+            </button>
+        </div>
+
+        <div class="border-t pt-6">
+            <h3 class="text-sm font-medium text-gray-900 mb-3">Επιλογή Αρδευτικής Περιόδου</h3>
+            <select id="year-select" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-material-blue focus:border-transparent">
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+            </select>
+        </div>
+
+        <div class="border-t pt-6 mt-6">
+            <h3 class="text-sm font-medium text-gray-900 mb-3">Επιλογή Μήνα</h3>
+            <select id="month-select" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-material-blue focus:border-transparent">
+                <option value="total" selected="">Σύνολο</option>
+                <option value="03">Μάρτιος</option>
+                <option value="04">Απρίλιος</option>
+                <option value="05">Μάιος</option>
+                <option value="06">Ιούνιος</option>
+                <option value="07">Ιούλιος</option>
+                <option value="08">Αύγουστος</option>
+                <option value="09">Σεπτέμβριος</option>
+                <option value="10">Οκτώβριος</option>
+            </select>
+        </div>
+
+        <div id="nrw-calculator" class="border-t pt-6 mt-6">
+            <h3 class="text-sm font-medium text-gray-900 mb-4">Υπολογισμός NRW</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-600 mb-1">Κατανάλωση (%)</label>
+                    <input type="number" id="consumption-percent" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="π.χ. 75" value="75">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-600 mb-1">Απόλυτη Τιμή (m³)</label>
+                    <input type="number" id="consumption-absolute" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" placeholder="π.χ. 850000" value="850000">
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg">
+                    <p class="text-xs text-gray-600">NRW Υπολογισμός</p>
+                    <p id="nrw-result" class="text-lg font-medium text-material-blue">25.0%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div id="charts-area" class="col-span-9">
+            <div class="bg-white rounded-lg material-elevation-1 p-6 mb-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-medium text-gray-900">Συνολική Ροή Νερού - Αντλιοστάσιο A1</h2>
+                    <button id="toggle-cumulative" class="px-4 py-2 bg-material-blue text-white rounded-lg text-sm font-medium hover:bg-material-blue-dark transition-colors">
+                        <i class="fa-solid fa-chart-line mr-2"></i>Αθροιστικά
+                    </button>
+                </div>
+                <div id="flow-chart" class="h-96"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg material-elevation-1 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Κατανάλωση Ενέργειας</h3>
+                        <button id="toggle-energy-cumulative" class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                            <i class="fa-solid fa-chart-line mr-2"></i>Αθροιστικά
+                        </button>
+                    </div>
+                    <div id="energy-chart" class="h-80"></div>
+                </div>
+
+                <div class="bg-white rounded-lg material-elevation-1 p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Στατιστικά Αντλιοστασίου A1</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-sm text-gray-600" id="stats-flow-label">Συνολική Ροή Αρδ. Περιόδου</span>
+                            <span id="monthly-total-flow" class="font-medium">1,133,259 m³</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-sm text-gray-600" id="stats-energy-label">Συνολική Ενέργεια Αρδ. Περιόδου</span>
+                            <span id="monthly-total-energy" class="font-medium">481,438 kWh</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-sm text-gray-600" id="stats-avg-flow-label">Μέση Ημερήσια Ροή</span>
+                            <span id="avg-daily-flow" class="font-medium">12,591 m³</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                            <span class="text-sm text-gray-600" id="stats-avg-energy-label">Μέση Κατανάλωση</span>
+                            <span id="avg-daily-energy" class="font-medium">5,349 kWh</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-sm text-gray-600">Απόδοση</span>
+                            <span class="font-medium text-green-600">92.3%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentView = 'daily';
+let currentEnergyView = 'daily';
+let currentStation = 'A1';
+let currentMonth = 'total';
+
+const stationData = {
+    'A1': {
+        '07': [
+            {date: '2025-07-02', flow: 34524, energy: 7029},
+            {date: '2025-07-03', flow: 32383, energy: 6478},
+            {date: '2025-07-04', flow: 33202, energy: 6665},
+            {date: '2025-07-05', flow: 35587, energy: 7224},
+            {date: '2025-07-06', flow: 36530, energy: 7536},
+            {date: '2025-07-07', flow: 70834, energy: 14359},
+            {date: '2025-07-08', flow: 35042, energy: 6931},
+            {date: '2025-07-09', flow: 23941, energy: 4849},
+            {date: '2025-07-10', flow: 50538, energy: 10497},
+            {date: '2025-07-11', flow: 44480, energy: 8946},
+            {date: '2025-07-12', flow: 52639, energy: 10609},
+            {date: '2025-07-13', flow: 52481, energy: 10391},
+            {date: '2025-07-14', flow: 44395, energy: 8768},
+            {date: '2025-07-15', flow: 42866, energy: 8557},
+            {date: '2025-07-16', flow: 45967, energy: 9349},
+            {date: '2025-07-17', flow: 46047, energy: 9136},
+            {date: '2025-07-18', flow: 41992, energy: 8468},
+            {date: '2025-07-19', flow: 40555, energy: 7847},
+            {date: '2025-07-20', flow: 38470, energy: 7785},
+            {date: '2025-07-21', flow: 41748, energy: 8208},
+            {date: '2025-07-22', flow: 33832, energy: 7094},
+            {date: '2025-07-23', flow: 36981, energy: 7810},
+            {date: '2025-07-24', flow: 40498, energy: 8229},
+            {date: '2025-07-25', flow: 38846, energy: 8195},
+            {date: '2025-07-26', flow: 45980, energy: 9592},
+            {date: '2025-07-27', flow: 33832, energy: 6897},
+            {date: '2025-07-28', flow: 56678, energy: 11988},
+            {date: '2025-07-29', flow: 47272, energy: 10616},
+            {date: '2025-07-30', flow: 57160, energy: 12239},
+            {date: '2025-07-31', flow: 44767, energy: 9719}
+        ],
+        '08': [
+            {date: '2025-08-01', flow: 6838, energy: 1448},
+            {date: '2025-08-02', flow: 1319, energy: 63},
+            {date: '2025-08-03', flow: 1387, energy: 65},
+            {date: '2025-08-04', flow: 1393, energy: 64},
+            {date: '2025-08-05', flow: 6199, energy: 1306},
+            {date: '2025-08-06', flow: 10029, energy: 2003},
+            {date: '2025-08-07', flow: 20167, energy: 4034},
+            {date: '2025-08-08', flow: 25089, energy: 5014},
+            {date: '2025-08-09', flow: 20113, energy: 4085},
+            {date: '2025-08-10', flow: 37256, energy: 7387},
+            {date: '2025-08-11', flow: 28427, energy: 5608},
+            {date: '2025-08-12', flow: 32223, energy: 6732},
+            {date: '2025-08-13', flow: 35876, energy: 6994},
+            {date: '2025-08-14', flow: 24294, energy: 4912},
+            {date: '2025-08-15', flow: 29673, energy: 6094},
+            {date: '2025-08-16', flow: 550, energy: 65},
+            {date: '2025-08-17', flow: 25518, energy: 5175},
+            {date: '2025-08-18', flow: 25803, energy: 5137},
+            {date: '2025-08-19', flow: 20209, energy: 4158},
+            {date: '2025-08-20', flow: 6919, energy: 1477},
+            {date: '2025-08-21', flow: 14245, energy: 2855},
+            {date: '2025-08-22', flow: 15696, energy: 3230},
+            {date: '2025-08-23', flow: 16235, energy: 3319},
+            {date: '2025-08-24', flow: 16034, energy: 3247},
+            {date: '2025-08-25', flow: 18338, energy: 3711},
+            {date: '2025-08-26', flow: 26046, energy: 5100},
+            {date: '2025-08-27', flow: 26306, energy: 5271},
+            {date: '2025-08-28', flow: 21035, energy: 4220},
+            {date: '2025-08-29', flow: 17931, energy: 3583},
+            {date: '2025-08-30', flow: 18802, energy: 3845},
+            {date: '2025-08-31', flow: 18270, energy: 3667}
+        ],
+        '09': [
+            {date: '2025-09-01', flow: 9765, energy: 2083},
+            {date: '2025-09-02', flow: 13057, energy: 2706},
+            {date: '2025-09-03', flow: 17190, energy: 3374},
+            {date: '2025-09-04', flow: 12135, energy: 2477},
+            {date: '2025-09-05', flow: 9552, energy: 2018},
+            {date: '2025-09-06', flow: 8475, energy: 1798},
+            {date: '2025-09-07', flow: 9054, energy: 1820},
+            {date: '2025-09-08', flow: 11980, energy: 2499},
+            {date: '2025-09-09', flow: 14065, energy: 2772},
+            {date: '2025-09-10', flow: 1452, energy: 63},
+            {date: '2025-09-11', flow: 1960, energy: 65},
+            {date: '2025-09-12', flow: 2410, energy: 193},
+            {date: '2025-09-13', flow: 15392, energy: 3194},
+            {date: '2025-09-14', flow: 15245, energy: 3134},
+            {date: '2025-09-15', flow: 13020, energy: 2552},
+            {date: '2025-09-16', flow: 12357, energy: 2421},
+            {date: '2025-09-17', flow: 640, energy: 63},
+            {date: '2025-09-18', flow: 668, energy: 62},
+            {date: '2025-09-19', flow: 625, energy: 62},
+            {date: '2025-09-20', flow: 10557, energy: 2107},
+            {date: '2025-09-21', flow: 11403, energy: 2303},
+            {date: '2025-09-22', flow: 10654, energy: 2208},
+            {date: '2025-09-23', flow: 11778, energy: 2363},
+            {date: '2025-09-24', flow: 598, energy: 63},
+            {date: '2025-09-25', flow: 596, energy: 63},
+            {date: '2025-09-26', flow: 679, energy: 63},
+            {date: '2025-09-27', flow: 10463, energy: 2113},
+            {date: '2025-09-28', flow: 12132, energy: 2428},
+            {date: '2025-09-29', flow: 9768, energy: 1971}
+        ]
+    },
+    'A2': {
+        '07': [
+            {date: '2025-07-02', flow: 60840, energy: 12384},
+            {date: '2025-07-03', flow: 69978, energy: 14435},
+            {date: '2025-07-04', flow: 60552, energy: 12258},
+            {date: '2025-07-05', flow: 66854, energy: 13371},
+            {date: '2025-07-06', flow: 57400, energy: 11518},
+            {date: '2025-07-07', flow: 63530, energy: 12883},
+            {date: '2025-07-08', flow: 73048, energy: 15064},
+            {date: '2025-07-09', flow: 79717, energy: 16227},
+            {date: '2025-07-10', flow: 78208, energy: 16438},
+            {date: '2025-07-11', flow: 73210, energy: 15097},
+            {date: '2025-07-12', flow: 66834, energy: 13887},
+            {date: '2025-07-13', flow: 71105, energy: 15746},
+            {date: '2025-07-14', flow: 79436, energy: 15532},
+            {date: '2025-07-15', flow: 78200, energy: 15599},
+            {date: '2025-07-16', flow: 69314, energy: 14104},
+            {date: '2025-07-17', flow: 61840, energy: 12472},
+            {date: '2025-07-18', flow: 77847, energy: 15461},
+            {date: '2025-07-19', flow: 41131, energy: 7933},
+            {date: '2025-07-20', flow: 54916, energy: 10401},
+            {date: '2025-07-21', flow: 96608, energy: 19539},
+            {date: '2025-07-22', flow: 72435, energy: 14859},
+            {date: '2025-07-23', flow: 62517, energy: 12457},
+            {date: '2025-07-24', flow: 69052, energy: 14131},
+            {date: '2025-07-25', flow: 67154, energy: 14627},
+            {date: '2025-07-26', flow: 73343, energy: 15882},
+            {date: '2025-07-27', flow: 83029, energy: 17572},
+            {date: '2025-07-28', flow: 74619, energy: 16679},
+            {date: '2025-07-29', flow: 61230, energy: 14096},
+            {date: '2025-07-30', flow: 64204, energy: 14259},
+            {date: '2025-07-31', flow: 2623409, energy: 705956}
+        ],
+        '08': [
+            {date: '2025-08-01', flow: 3669, energy: 796},
+            {date: '2025-08-02', flow: 1582, energy: 15},
+            {date: '2025-08-03', flow: 1838, energy: 161},
+            {date: '2025-08-04', flow: 1487, energy: 17},
+            {date: '2025-08-05', flow: 5476, energy: 1179},
+            {date: '2025-08-06', flow: 9350, energy: 2152},
+            {date: '2025-08-07', flow: 18088, energy: 3806},
+            {date: '2025-08-08', flow: 30569, energy: 6429},
+            {date: '2025-08-09', flow: 45633, energy: 9259},
+            {date: '2025-08-10', flow: 44731, energy: 9610},
+            {date: '2025-08-11', flow: 28785, energy: 6606},
+            {date: '2025-08-12', flow: 44808, energy: 9951},
+            {date: '2025-08-13', flow: 62586, energy: 13841},
+            {date: '2025-08-14', flow: 56462, energy: 11370},
+            {date: '2025-08-15', flow: 52998, energy: 11748},
+            {date: '2025-08-16', flow: 5448, energy: 252},
+            {date: '2025-08-17', flow: 41184, energy: 8813},
+            {date: '2025-08-18', flow: 33078, energy: 7048},
+            {date: '2025-08-19', flow: 34507, energy: 6887},
+            {date: '2025-08-20', flow: 9858, energy: 2669},
+            {date: '2025-08-21', flow: 6832, energy: 1276},
+            {date: '2025-08-22', flow: 15023, energy: 2823},
+            {date: '2025-08-23', flow: 21179, energy: 4179},
+            {date: '2025-08-24', flow: 17122, energy: 3519},
+            {date: '2025-08-25', flow: 16995, energy: 3463},
+            {date: '2025-08-26', flow: 26969, energy: 5359},
+            {date: '2025-08-27', flow: 29260, energy: 5728},
+            {date: '2025-08-28', flow: 22129, energy: 4634},
+            {date: '2025-08-29', flow: 28693, energy: 5769},
+            {date: '2025-08-30', flow: 29645, energy: 5102},
+            {date: '2025-08-31', flow: 34494, energy: 6338}
+        ],
+        '09': [
+            {date: '2025-09-01', flow: 9112, energy: 1909},
+            {date: '2025-09-02', flow: 9342, energy: 1753},
+            {date: '2025-09-03', flow: 16203, energy: 3579},
+            {date: '2025-09-04', flow: 16013, energy: 3366},
+            {date: '2025-09-05', flow: 9045, energy: 2540},
+            {date: '2025-09-06', flow: 12613, energy: 2775},
+            {date: '2025-09-07', flow: 16552, energy: 3425},
+            {date: '2025-09-08', flow: 11774, energy: 2644},
+            {date: '2025-09-09', flow: 12996, energy: 2976},
+            {date: '2025-09-10', flow: 1285, energy: 32},
+            {date: '2025-09-11', flow: 6223, energy: 1394},
+            {date: '2025-09-12', flow: 5447, energy: 1253},
+            {date: '2025-09-13', flow: 9098, energy: 1968},
+            {date: '2025-09-14', flow: 8612, energy: 2039},
+            {date: '2025-09-15', flow: 9091, energy: 1796},
+            {date: '2025-09-16', flow: 8054, energy: 1646},
+            {date: '2025-09-17', flow: 1274, energy: 32},
+            {date: '2025-09-18', flow: 7093, energy: 1494},
+            {date: '2025-09-19', flow: 1113, energy: 29},
+            {date: '2025-09-20', flow: 9434, energy: 1724},
+            {date: '2025-09-21', flow: 13713, energy: 2828},
+            {date: '2025-09-22', flow: 7856, energy: 1785},
+            {date: '2025-09-23', flow: 10162, energy: 2269},
+            {date: '2025-09-24', flow: 1325, energy: 30},
+            {date: '2025-09-25', flow: 5212, energy: 1079},
+            {date: '2025-09-26', flow: 1376, energy: 30},
+            {date: '2025-09-27', flow: 7277, energy: 1509},
+            {date: '2025-09-28', flow: 5622, energy: 1262},
+            {date: '2025-09-29', flow: 6365, energy: 1382}
+        ]
+    },
+    'A3': {
+        '07': [
+            {date: '2025-07-02', flow: 250943, energy: 13397},
+            {date: '2025-07-03', flow: 276058, energy: 13776},
+            {date: '2025-07-04', flow: 225025, energy: 12957},
+            {date: '2025-07-05', flow: 239707, energy: 12641},
+            {date: '2025-07-06', flow: 227443, energy: 12385},
+            {date: '2025-07-07', flow: 295755, energy: 11715},
+            {date: '2025-07-08', flow: 292587, energy: 13859},
+            {date: '2025-07-09', flow: 283721, energy: 12911},
+            {date: '2025-07-10', flow: 888411, energy: 13457},
+            {date: '2025-07-11', flow: 1436114, energy: 10658},
+            {date: '2025-07-12', flow: 1080834, energy: 14084},
+            {date: '2025-07-13', flow: 763468, energy: 14235},
+            {date: '2025-07-14', flow: 1194082, energy: 13811},
+            {date: '2025-07-15', flow: 1578902, energy: 13962},
+            {date: '2025-07-16', flow: 279412, energy: 12602},
+            {date: '2025-07-17', flow: 62542, energy: 12069},
+            {date: '2025-07-18', flow: 65176, energy: 12504},
+            {date: '2025-07-19', flow: 68510, energy: 12904},
+            {date: '2025-07-20', flow: 59090, energy: 10894},
+            {date: '2025-07-21', flow: 57696, energy: 10712},
+            {date: '2025-07-22', flow: 64892, energy: 12132},
+            {date: '2025-07-23', flow: 59912, energy: 11478},
+            {date: '2025-07-24', flow: 72288, energy: 14377},
+            {date: '2025-07-25', flow: 69758, energy: 14706},
+            {date: '2025-07-26', flow: 64128, energy: 14362},
+            {date: '2025-07-27', flow: 72316, energy: 16520},
+            {date: '2025-07-28', flow: 59142, energy: 14901},
+            {date: '2025-07-29', flow: 62512, energy: 13879},
+            {date: '2025-07-30', flow: 60548, energy: 14812},
+            {date: '2025-07-31', flow: 53266, energy: 13109}
+        ],
+        '08': [
+            {date: '2025-08-01', flow: 11450, energy: 1165},
+            {date: '2025-08-02', flow: 8172, energy: 25},
+            {date: '2025-08-03', flow: 8274, energy: 26},
+            {date: '2025-08-04', flow: 8200, energy: 26},
+            {date: '2025-08-05', flow: 11702, energy: 1296},
+            {date: '2025-08-06', flow: 15900, energy: 2511},
+            {date: '2025-08-07', flow: 25192, energy: 4260},
+            {date: '2025-08-08', flow: 31492, energy: 5981},
+            {date: '2025-08-09', flow: 31508, energy: 5735},
+            {date: '2025-08-10', flow: 16550, energy: 2772},
+            {date: '2025-08-11', flow: 19806, energy: 4066},
+            {date: '2025-08-12', flow: 37386, energy: 6920},
+            {date: '2025-08-13', flow: 41812, energy: 8337},
+            {date: '2025-08-14', flow: 45778, energy: 9132},
+            {date: '2025-08-15', flow: 39246, energy: 7418},
+            {date: '2025-08-16', flow: 5452, energy: 28},
+            {date: '2025-08-17', flow: 25084, energy: 4770},
+            {date: '2025-08-18', flow: 17990, energy: 3598},
+            {date: '2025-08-19', flow: 20240, energy: 3672},
+            {date: '2025-08-20', flow: 5804, energy: 78},
+            {date: '2025-08-21', flow: 12334, energy: 2078},
+            {date: '2025-08-22', flow: 17364, energy: 3173},
+            {date: '2025-08-23', flow: 17752, energy: 3263},
+            {date: '2025-08-24', flow: 12616, energy: 1986},
+            {date: '2025-08-25', flow: 12468, energy: 1961},
+            {date: '2025-08-26', flow: 25956, energy: 4954},
+            {date: '2025-08-27', flow: 25420, energy: 4364},
+            {date: '2025-08-28', flow: 17506, energy: 3252},
+            {date: '2025-08-29', flow: 16448, energy: 3078},
+            {date: '2025-08-30', flow: 12042, energy: 1853},
+            {date: '2025-08-31', flow: 13276, energy: 2068}
+        ],
+        '09': [
+            {date: '2025-09-01', flow: 5240, energy: 25},
+            {date: '2025-09-02', flow: 8282, energy: 1587},
+            {date: '2025-09-03', flow: 7434, energy: 1380},
+            {date: '2025-09-04', flow: 6900, energy: 1344},
+            {date: '2025-09-05', flow: 8596, energy: 1496},
+            {date: '2025-09-06', flow: 8634, energy: 1017},
+            {date: '2025-09-07', flow: 10556, energy: 1674},
+            {date: '2025-09-08', flow: 5552, energy: 787},
+            {date: '2025-09-09', flow: 12544, energy: 2175},
+            {date: '2025-09-10', flow: 5168, energy: 25},
+            {date: '2025-09-11', flow: 8540, energy: 1278},
+            {date: '2025-09-12', flow: 8258, energy: 1208},
+            {date: '2025-09-13', flow: 8610, energy: 1292},
+            {date: '2025-09-14', flow: 6864, energy: 1018},
+            {date: '2025-09-15', flow: 6128, energy: 1133},
+            {date: '2025-09-16', flow: 6550, energy: 1123},
+            {date: '2025-09-17', flow: 5074, energy: 25},
+            {date: '2025-09-18', flow: 4724, energy: 25},
+            {date: '2025-09-19', flow: 5248, energy: 24},
+            {date: '2025-09-20', flow: 9644, energy: 1334},
+            {date: '2025-09-21', flow: 9508, energy: 1343},
+            {date: '2025-09-22', flow: 8206, energy: 1221},
+            {date: '2025-09-23', flow: 8272, energy: 1210},
+            {date: '2025-09-24', flow: 4640, energy: 25},
+            {date: '2025-09-25', flow: 4766, energy: 25},
+            {date: '2025-09-26', flow: 4606, energy: 25},
+            {date: '2025-09-27', flow: 9030, energy: 1267},
+            {date: '2025-09-28', flow: 8538, energy: 1228},
+            {date: '2025-09-29', flow: 8162, energy: 1199}
+        ]
+    },
+    'A4': {
+        '07': [
+            {date: '2025-07-02', flow: 0,      energy: 28585},
+            {date: '2025-07-03', flow: 0,      energy: 14642},
+            {date: '2025-07-04', flow: 0,      energy: 27157},
+            {date: '2025-07-05', flow: 0,      energy: 15449},
+            {date: '2025-07-06', flow: 0,      energy: 28187},
+            {date: '2025-07-07', flow: 0,      energy: 15724},
+            {date: '2025-07-08', flow: 0,      energy: 15379},
+            {date: '2025-07-09', flow: 0,      energy: 28186},
+            {date: '2025-07-10', flow: 152820, energy: 14916},
+            {date: '2025-07-11', flow: 151969, energy: 23188},
+            {date: '2025-07-12', flow: 0,      energy: 15618},
+            {date: '2025-07-13', flow: 0,      energy: 14796},
+            {date: '2025-07-14', flow: 0,      energy: 12809},
+            {date: '2025-07-15', flow: 0,      energy: 13043},
+            {date: '2025-07-16', flow: 62736,  energy: 11680},
+            {date: '2025-07-17', flow: 79897,  energy: 13222},
+            {date: '2025-07-18', flow: 75069,  energy: 12598},
+            {date: '2025-07-19', flow: 79217,  energy: 13071},
+            {date: '2025-07-20', flow: 77238,  energy: 12864},
+            {date: '2025-07-21', flow: 77030,  energy: 13004},
+            {date: '2025-07-22', flow: 9223,   energy: 12595},
+            {date: '2025-07-23', flow: 0,      energy: 13226},
+            {date: '2025-07-24', flow: 0,      energy: 11857},
+            {date: '2025-07-25', flow: 0,      energy: 12783},
+            {date: '2025-07-26', flow: 0,      energy: 14870},
+            {date: '2025-07-27', flow: 0,      energy: 27874},
+            {date: '2025-07-28', flow: 0,      energy: 13568},
+            {date: '2025-07-29', flow: 0,      energy: 25632},
+            {date: '2025-07-30', flow: 0,      energy: 14414},
+            {date: '2025-07-31', flow: 0,      energy: 26115}
+        ],
+    '08': [
+            {date: '2025-08-01', flow: 0,      energy: 3453},
+            {date: '2025-08-02', flow: 0,      energy: 12},
+            {date: '2025-08-03', flow: 0,      energy: 12},
+            {date: '2025-08-04', flow: 0,      energy: 3070},
+            {date: '2025-08-05', flow: 0,      energy: 3373},
+            {date: '2025-08-06', flow: 0,      energy: 2362},
+            {date: '2025-08-07', flow: 21178,  energy: 3920},
+            {date: '2025-08-08', flow: 74033,  energy: 11788},
+            {date: '2025-08-09', flow: 52194,  energy: 7984},
+            {date: '2025-08-10', flow: 52362,  energy: 8289},
+            {date: '2025-08-11', flow: 50892,  energy: 8169},
+            {date: '2025-08-12', flow: 68560,  energy: 11325},
+            {date: '2025-08-13', flow: 67479,  energy: 11405},
+            {date: '2025-08-14', flow: 66764,  energy: 9545},
+            {date: '2025-08-15', flow: 68780,  energy: 11183},
+            {date: '2025-08-16', flow: 14641,  energy: 16},
+            {date: '2025-08-17', flow: 53189,  energy: 8843},
+            {date: '2025-08-18', flow: 46785,  energy: 7368},
+            {date: '2025-08-19', flow: 41770,  energy: 6336},
+            {date: '2025-08-20', flow: 26323,  energy: 3561},
+            {date: '2025-08-21', flow: 37525,  energy: 5381},
+            {date: '2025-08-22', flow: 40963,  energy: 6029},
+            {date: '2025-08-23', flow: 38968,  energy: 5755},
+            {date: '2025-08-24', flow: 32193,  energy: 4806},
+            {date: '2025-08-25', flow: 33615,  energy: 4969},
+            {date: '2025-08-26', flow: 34065,  energy: 4976},
+            {date: '2025-08-27', flow: 29492,  energy: 4551},
+            {date: '2025-08-28', flow: 31715,  energy: 4795},
+            {date: '2025-08-29', flow: 30931,  energy: 4459},
+            {date: '2025-08-30', flow: 25977,  energy: 3659},
+            {date: '2025-08-31', flow: 26736,  energy: 3582}
+        ],
+    '09': [
+            {date: '2025-09-01', flow: 20916,  energy: 2903},
+            {date: '2025-09-02', flow: 23043,  energy: 3227},
+            {date: '2025-09-03', flow: 24501,  energy: 3389},
+            {date: '2025-09-04', flow: 22231,  energy: 3114},
+            {date: '2025-09-05', flow: 21535,  energy: 3070},
+            {date: '2025-09-06', flow: 21706,  energy: 2854},
+            {date: '2025-09-07', flow: 21756,  energy: 3033},
+            {date: '2025-09-08', flow: 18969,  energy: 2725},
+            {date: '2025-09-09', flow: 18109,  energy: 2902},
+            {date: '2025-09-10', flow: 11787,  energy: 12},
+            {date: '2025-09-11', flow: 14173,  energy: 872},
+            {date: '2025-09-12', flow: 11795,  energy: 12},
+            {date: '2025-09-13', flow: 21497,  energy: 2796},
+            {date: '2025-09-14', flow: 23684,  energy: 3170},
+            {date: '2025-09-15', flow: 22964,  energy: 2681},
+            {date: '2025-09-16', flow: 22439,  energy: 2743},
+            {date: '2025-09-17', flow: 7723,   energy: 12},
+            {date: '2025-09-18', flow: 0,      energy: 12},
+            {date: '2025-09-19', flow: 0,      energy: 12},
+            {date: '2025-09-20', flow: 25220,  energy: 2135},
+            {date: '2025-09-21', flow: 23169,  energy: 2573},
+            {date: '2025-09-22', flow: 24211,  energy: 2841},
+            {date: '2025-09-23', flow: 23191,  energy: 2763},
+            {date: '2025-09-24', flow: 11740,  energy: 13},
+            {date: '2025-09-25', flow: 9244,   energy: 12},
+            {date: '2025-09-26', flow: 8957,   energy: 13},
+            {date: '2025-09-27', flow: 13911,  energy: 936},
+            {date: '2025-09-28', flow: 18787,  energy: 1738},
+            {date: '2025-09-29', flow: 20511,  energy: 1735}
+        ]
+    },
+    'A5': {
+        '07': [
+            {date: '2025-07-02', flow: 85,      energy: 10893},
+            {date: '2025-07-03', flow: 91,      energy: 11123},
+            {date: '2025-07-04', flow: 90,      energy: 11027},
+            {date: '2025-07-05', flow: 90,      energy: 10830},
+            {date: '2025-07-06', flow: 94,      energy: 11277},
+            {date: '2025-07-07', flow: 93,      energy: 11177},
+            {date: '2025-07-08', flow: 90,      energy: 10882},
+            {date: '2025-07-09', flow: 95,      energy: 11334},
+            {date: '2025-07-10', flow: 95,      energy: 11485},
+            {date: '2025-07-11', flow: 79,      energy: 10742},
+            {date: '2025-07-12', flow: 91,      energy: 11877},
+            {date: '2025-07-13', flow: 10348395,energy: 11056},
+            {date: '2025-07-14', flow: 92762,   energy: 11819},
+            {date: '2025-07-15', flow: 98682,   energy: 12210},
+            {date: '2025-07-16', flow: 99397,   energy: 12188},
+            {date: '2025-07-17', flow: 100511,  energy: 14039},
+            {date: '2025-07-18', flow: 87031,   energy: 12295},
+            {date: '2025-07-19', flow: 92736,   energy: 13431},
+            {date: '2025-07-20', flow: 97179,   energy: 14506},
+            {date: '2025-07-21', flow: 98601,   energy: 12866},
+            {date: '2025-07-22', flow: 101460,  energy: 13951},
+            {date: '2025-07-23', flow: 98728,   energy: 12037},
+            {date: '2025-07-24', flow: 96425,   energy: 11861},
+            {date: '2025-07-25', flow: 93619,   energy: 11800},
+            {date: '2025-07-26', flow: 108654,  energy: 15246},
+            {date: '2025-07-27', flow: 101714,  energy: 13931},
+            {date: '2025-07-28', flow: 91433,   energy: 13657},
+            {date: '2025-07-29', flow: 95496,   energy: 12752},
+            {date: '2025-07-30', flow: 92845,   energy: 13887},
+            {date: '2025-07-31', flow: 91417,   energy: 13103}
+        ],
+    '08': [
+            {date: '2025-08-01', flow: 39956,   energy: 4555},
+            {date: '2025-08-02', flow: 10696,   energy: 58},
+            {date: '2025-08-03', flow: 36558,   energy: 4527},
+            {date: '2025-08-04', flow: 65851,   energy: 8468},
+            {date: '2025-08-05', flow: 78714,   energy: 10466},
+            {date: '2025-08-06', flow: 86716,   energy: 11138},
+            {date: '2025-08-07', flow: 90953,   energy: 11432},
+            {date: '2025-08-08', flow: 82573,   energy: 11378},
+            {date: '2025-08-09', flow: 85299,   energy: 11612},
+            {date: '2025-08-10', flow: 84440,   energy: 11438},
+            {date: '2025-08-11', flow: 83267,   energy: 11416},
+            {date: '2025-08-12', flow: 83137,   energy: 11672},
+            {date: '2025-08-13', flow: 78251,   energy: 11463},
+            {date: '2025-08-14', flow: 76792,   energy: 11067},
+            {date: '2025-08-15', flow: 77075,   energy: 11187},
+            {date: '2025-08-16', flow: 27043,   energy: 59},
+            {date: '2025-08-17', flow: 75163,   energy: 11124},
+            {date: '2025-08-18', flow: 69513,   energy: 10690},
+            {date: '2025-08-19', flow: 62567,   energy: 10001},
+            {date: '2025-08-20', flow: 52104,   energy: 6761},
+            {date: '2025-08-21', flow: 54424,   energy: 7506},
+            {date: '2025-08-22', flow: 48750,   energy: 7084},
+            {date: '2025-08-23', flow: 49283,   energy: 7079},
+            {date: '2025-08-24', flow: 41376,   energy: 5009},
+            {date: '2025-08-25', flow: 44334,   energy: 5490},
+            {date: '2025-08-26', flow: 42900,   energy: 5803},
+            {date: '2025-08-27', flow: 41217,   energy: 5691},
+            {date: '2025-08-28', flow: 42895,   energy: 5415},
+            {date: '2025-08-29', flow: 41060,   energy: 6270},
+            {date: '2025-08-30', flow: 40880,   energy: 5709},
+            {date: '2025-08-31', flow: 41736,   energy: 5318}
+        ],
+    '09': [
+            {date: '2025-09-01', flow: 38265,   energy: 5252},
+            {date: '2025-09-02', flow: 38327,   energy: 5448},
+            {date: '2025-09-03', flow: 42045,   energy: 5396},
+            {date: '2025-09-04', flow: 40157,   energy: 5522},
+            {date: '2025-09-05', flow: 39978,   energy: 5547},
+            {date: '2025-09-06', flow: 41060,   energy: 5263},
+            {date: '2025-09-07', flow: 40685,   energy: 5452},
+            {date: '2025-09-08', flow: 40342,   energy: 5565},
+            {date: '2025-09-09', flow: 41615,   energy: 5315},
+            {date: '2025-09-10', flow: 22391,   energy: 59},
+            {date: '2025-09-11', flow: 8917,    energy: 124},
+            {date: '2025-09-12', flow: 8792,    energy: 59},
+            {date: '2025-09-13', flow: 23200,   energy: 2515},
+            {date: '2025-09-14', flow: 40017,   energy: 4548},
+            {date: '2025-09-15', flow: 38423,   energy: 4815},
+            {date: '2025-09-16', flow: 37587,   energy: 4692},
+            {date: '2025-09-17', flow: 10453,   energy: 59},
+            {date: '2025-09-18', flow: 0,       energy: 55},
+            {date: '2025-09-19', flow: 0,       energy: 53},
+            {date: '2025-09-20', flow: 11216,   energy: 54},
+            {date: '2025-09-21', flow: 19335,   energy: 54},
+            {date: '2025-09-22', flow: 20612,   energy: 54},
+            {date: '2025-09-23', flow: 35450,   energy: 3917},
+            {date: '2025-09-24', flow: 11412,   energy: 53},
+            {date: '2025-09-25', flow: 2932,    energy: 53},
+            {date: '2025-09-26', flow: 2883,    energy: 53},
+            {date: '2025-09-27', flow: 7581,    energy: 85},
+            {date: '2025-09-28', flow: 21556,   energy: 2542}
+        ]
+    },
+    'A6': {
+        '07': [
+            {"date":"2025-07-02","flow":34833,"energy":12831},
+            {"date":"2025-07-03","flow":37286,"energy":13984},
+            {"date":"2025-07-04","flow":41903,"energy":15170},
+            {"date":"2025-07-05","flow":27054,"energy":9673},
+            {"date":"2025-07-06","flow":32982,"energy":12198},
+            {"date":"2025-07-07","flow":27646,"energy":9198},
+            {"date":"2025-07-08","flow":39252,"energy":10964},
+            {"date":"2025-07-09","flow":44574,"energy":13183},
+            {"date":"2025-07-10","flow":38642,"energy":12112},
+            {"date":"2025-07-11","flow":36244,"energy":11137},
+            {"date":"2025-07-12","flow":36636,"energy":11309},
+            {"date":"2025-07-13","flow":30643,"energy":9225},
+            {"date":"2025-07-14","flow":28754,"energy":8224},
+            {"date":"2025-07-15","flow":33709,"energy":9130},
+            {"date":"2025-07-16","flow":34199,"energy":9103},
+            {"date":"2025-07-17","flow":27304,"energy":8031},
+            {"date":"2025-07-18","flow":35650,"energy":9177},
+            {"date":"2025-07-19","flow":34348,"energy":9007},
+            {"date":"2025-07-20","flow":30189,"energy":8319},
+            {"date":"2025-07-21","flow":24124,"energy":7375},
+            {"date":"2025-07-22","flow":34364,"energy":9037},
+            {"date":"2025-07-23","flow":34210,"energy":9081},
+            {"date":"2025-07-24","flow":29024,"energy":8189},
+            {"date":"2025-07-25","flow":36126,"energy":9409},
+            {"date":"2025-07-26","flow":38960,"energy":11327},
+            {"date":"2025-07-27","flow":35158,"energy":10817},
+            {"date":"2025-07-28","flow":32692,"energy":10363},
+            {"date":"2025-07-29","flow":29754,"energy":9860},
+            {"date":"2025-07-30","flow":34437,"energy":10612},
+            {"date":"2025-07-31","flow":31572,"energy":10272}
+          ],
+          "08": [
+            {"date":"2025-08-01","flow":8837,"energy":2718},
+            {"date":"2025-08-02","flow":2447,"energy":15},
+            {"date":"2025-08-03","flow":2448,"energy":15},
+            {"date":"2025-08-04","flow":2468,"energy":16},
+            {"date":"2025-08-05","flow":11564,"energy":4441},
+            {"date":"2025-08-06","flow":7055,"energy":2694},
+            {"date":"2025-08-07","flow":0,"energy":24},
+            {"date":"2025-08-08","flow":12721,"energy":4354},
+            {"date":"2025-08-09","flow":13894,"energy":5919},
+            {"date":"2025-08-10","flow":13654,"energy":5316},
+            {"date":"2025-08-11","flow":14236,"energy":5341},
+            {"date":"2025-08-12","flow":18224,"energy":5942},
+            {"date":"2025-08-13","flow":20632,"energy":6511},
+            {"date":"2025-08-14","flow":21786,"energy":6849},
+            {"date":"2025-08-15","flow":25263,"energy":7775},
+            {"date":"2025-08-16","flow":3357,"energy":24},
+            {"date":"2025-08-17","flow":15355,"energy":5029},
+            {"date":"2025-08-18","flow":15550,"energy":5948},
+            {"date":"2025-08-19","flow":14715,"energy":4872},
+            {"date":"2025-08-20","flow":7791,"energy":3121},
+            {"date":"2025-08-21","flow":11415,"energy":3958},
+            {"date":"2025-08-22","flow":12261,"energy":4559},
+            {"date":"2025-08-23","flow":16711,"energy":5092},
+            {"date":"2025-08-24","flow":11148,"energy":2873},
+            {"date":"2025-08-25","flow":11298,"energy":3403},
+            {"date":"2025-08-26","flow":15562,"energy":4564},
+            {"date":"2025-08-27","flow":12464,"energy":3786},
+            {"date":"2025-08-28","flow":13324,"energy":4301},
+            {"date":"2025-08-29","flow":10440,"energy":3756},
+            {"date":"2025-08-30","flow":10199,"energy":3473},
+            {"date":"2025-08-31","flow":9265,"energy":3917}
+          ],
+          "09": [
+            {"date":"2025-09-01","flow":2506,"energy":18},
+            {"date":"2025-09-02","flow":8369,"energy":2264},
+            {"date":"2025-09-03","flow":10265,"energy":3344},
+            {"date":"2025-09-04","flow":9723,"energy":3175},
+            {"date":"2025-09-05","flow":11003,"energy":3603},
+            {"date":"2025-09-06","flow":8689,"energy":2467},
+            {"date":"2025-09-07","flow":9584,"energy":2971},
+            {"date":"2025-09-08","flow":10169,"energy":3598},
+            {"date":"2025-09-09","flow":9498,"energy":2795},
+            {"date":"2025-09-10","flow":2500,"energy":16},
+            {"date":"2025-09-11","flow":7994,"energy":2161},
+            {"date":"2025-09-12","flow":6965,"energy":1906},
+            {"date":"2025-09-13","flow":10522,"energy":3306},
+            {"date":"2025-09-14","flow":5907,"energy":1111},
+            {"date":"2025-09-15","flow":2819,"energy":24},
+            {"date":"2025-09-16","flow":6432,"energy":1970},
+            {"date":"2025-09-17","flow":8101,"energy":2121},
+            {"date":"2025-09-18","flow":2666,"energy":15},
+            {"date":"2025-09-19","flow":2653,"energy":14},
+            {"date":"2025-09-20","flow":8354,"energy":2231},
+            {"date":"2025-09-21","flow":8897,"energy":2215},
+            {"date":"2025-09-22","flow":8586,"energy":2255},
+            {"date":"2025-09-23","flow":8882,"energy":2235},
+            {"date":"2025-09-24","flow":2784,"energy":59},
+            {"date":"2025-09-25","flow":4414,"energy":731},
+            {"date":"2025-09-26","flow":2777,"energy":15},
+            {"date":"2025-09-27","flow":10201,"energy":2734},
+            {"date":"2025-09-28","flow":9721,"energy":3086},
+            {"date":"2025-09-29","flow":8247,"energy":2203}
+        ]
+    },
+    'A7': {
+        '07': [
+            {"date":"2025-07-02","flow":38411,"energy":11984},
+            {"date":"2025-07-03","flow":41772,"energy":12474},
+            {"date":"2025-07-04","flow":38025,"energy":12034},
+            {"date":"2025-07-05","flow":36473,"energy":11672},
+            {"date":"2025-07-06","flow":34894,"energy":11424},
+            {"date":"2025-07-07","flow":38883,"energy":11949},
+            {"date":"2025-07-08","flow":40828,"energy":12036},
+            {"date":"2025-07-09","flow":40019,"energy":12167},
+            {"date":"2025-07-10","flow":36130,"energy":11474},
+            {"date":"2025-07-11","flow":33851,"energy":9939},
+            {"date":"2025-07-12","flow":39857,"energy":11992},
+            {"date":"2025-07-13","flow":36549,"energy":10622},
+            {"date":"2025-07-14","flow":39569,"energy":10767},
+            {"date":"2025-07-15","flow":37812,"energy":10682},
+            {"date":"2025-07-16","flow":35283,"energy":11188},
+            {"date":"2025-07-17","flow":43379,"energy":11950},
+            {"date":"2025-07-18","flow":38871,"energy":11435},
+            {"date":"2025-07-19","flow":36991,"energy":11655},
+            {"date":"2025-07-20","flow":32570,"energy":10931},
+            {"date":"2025-07-21","flow":35475,"energy":9983},
+            {"date":"2025-07-22","flow":37832,"energy":10260},
+            {"date":"2025-07-23","flow":39952,"energy":11585},
+            {"date":"2025-07-24","flow":41632,"energy":12265},
+            {"date":"2025-07-25","flow":42937,"energy":12165},
+            {"date":"2025-07-26","flow":38991,"energy":12099},
+            {"date":"2025-07-27","flow":45621,"energy":15955},
+            {"date":"2025-07-28","flow":46037,"energy":15843},
+            {"date":"2025-07-29","flow":30184,"energy":9752},
+            {"date":"2025-07-30","flow":34674,"energy":10350},
+            {"date":"2025-07-31","flow":46540,"energy":14382}
+          ],
+          "08": [
+            {"date":"2025-08-01","flow":8914,"energy":1988},
+            {"date":"2025-08-02","flow":6638,"energy":22},
+            {"date":"2025-08-03","flow":9559,"energy":19},
+            {"date":"2025-08-04","flow":21487,"energy":7540},
+            {"date":"2025-08-05","flow":27860,"energy":8679},
+            {"date":"2025-08-06","flow":28021,"energy":8742},
+            {"date":"2025-08-07","flow":31892,"energy":9736},
+            {"date":"2025-08-08","flow":30767,"energy":9071},
+            {"date":"2025-08-09","flow":29758,"energy":8497},
+            {"date":"2025-08-10","flow":28892,"energy":8375},
+            {"date":"2025-08-11","flow":25809,"energy":7799},
+            {"date":"2025-08-12","flow":28059,"energy":8310},
+            {"date":"2025-08-13","flow":30890,"energy":10124},
+            {"date":"2025-08-14","flow":33198,"energy":10719},
+            {"date":"2025-08-15","flow":31827,"energy":10475},
+            {"date":"2025-08-16","flow":7784,"energy":19},
+            {"date":"2025-08-17","flow":35512,"energy":9372},
+            {"date":"2025-08-18","flow":29736,"energy":8692},
+            {"date":"2025-08-19","flow":30171,"energy":8764},
+            {"date":"2025-08-20","flow":24400,"energy":6910},
+            {"date":"2025-08-21","flow":24844,"energy":7153},
+            {"date":"2025-08-22","flow":27685,"energy":8540},
+            {"date":"2025-08-23","flow":22208,"energy":6021},
+            {"date":"2025-08-24","flow":21188,"energy":4637},
+            {"date":"2025-08-25","flow":23139,"energy":4884},
+            {"date":"2025-08-26","flow":23962,"energy":4996},
+            {"date":"2025-08-27","flow":20858,"energy":4578},
+            {"date":"2025-08-28","flow":21400,"energy":4724},
+            {"date":"2025-08-29","flow":19282,"energy":4443},
+            {"date":"2025-08-30","flow":19619,"energy":5456},
+            {"date":"2025-08-31","flow":20571,"energy":6044}
+          ],
+          "09": [
+            {"date":"2025-09-01","flow":16717,"energy":5156},
+            {"date":"2025-09-02","flow":18730,"energy":4328},
+            {"date":"2025-09-03","flow":19175,"energy":5162},
+            {"date":"2025-09-04","flow":20318,"energy":5158},
+            {"date":"2025-09-05","flow":20613,"energy":5578},
+            {"date":"2025-09-06","flow":18876,"energy":4412},
+            {"date":"2025-09-07","flow":17830,"energy":4162},
+            {"date":"2025-09-08","flow":19159,"energy":4382},
+            {"date":"2025-09-09","flow":19853,"energy":5223},
+            {"date":"2025-09-10","flow":8495,"energy":19},
+            {"date":"2025-09-11","flow":15385,"energy":3352},
+            {"date":"2025-09-12","flow":15690,"energy":3386},
+            {"date":"2025-09-13","flow":21085,"energy":4751},
+            {"date":"2025-09-14","flow":20372,"energy":4699},
+            {"date":"2025-09-15","flow":19173,"energy":4842},
+            {"date":"2025-09-16","flow":15583,"energy":4565},
+            {"date":"2025-09-17","flow":3536,"energy":19},
+            {"date":"2025-09-18","flow":1458,"energy":19},
+            {"date":"2025-09-19","flow":1495,"energy":10},
+            {"date":"2025-09-20","flow":5501,"energy":2470},
+            {"date":"2025-09-21","flow":5841,"energy":1776},
+            {"date":"2025-09-22","flow":6915,"energy":2706},
+            {"date":"2025-09-23","flow":9456,"energy":3051},
+            {"date":"2025-09-24","flow":7013,"energy":1733},
+            {"date":"2025-09-25","flow":2890,"energy":8},
+            {"date":"2025-09-26","flow":2886,"energy":8},
+            {"date":"2025-09-27","flow":9738,"energy":3065},
+            {"date":"2025-09-28","flow":9579,"energy":3086},
+            {"date":"2025-09-29","flow":9766,"energy":3094}
+        ]
+    }
+};
+
+function createFlowChart() {
+    const chartData = currentView === 'daily' ? getDailyData() : getCumulativeData();
+    
+    Highcharts.chart('flow-chart', {
+        chart: {
+            type: 'line',
+            backgroundColor: 'transparent'
+        },
+        title: {
+            text: null
+        },
+        credits: {
+            enabled: false
+        },
+        xAxis: {
+            type: 'datetime',
+            labels: {
+                format: '{value:%d/%m}'
+            }
+        },
+        yAxis: {
+            title: {
+                text: 'Ροή Νερού (m³)'
+            },
+            labels: {
+                formatter: function() {
+                    return this.value.toLocaleString();
+                }
+            }
+        },
+        series: [{
+            name: 'Ροή Νερού',
+            data: chartData.flow,
+            color: '#1976D2',
+            lineWidth: 2,
+            marker: {
+                radius: 4
+            }
+        }],
+        tooltip: {
+            formatter: function() {
+                return '<b>' + Highcharts.dateFormat('%d/%m/%Y', this.x) + '</b><br/>' +
+                       'Ροή: <b>' + this.y.toLocaleString() + ' m³</b>';
+            }
+        },
+        legend: {
+            enabled: false
+        }
+    });
+}
+
+function createEnergyChart() {
+    const chartData = currentEnergyView === 'daily' ? getDailyData() : getCumulativeData();
+    
+    Highcharts.chart('energy-chart', {
+        chart: {
+            type: 'column',
+            backgroundColor: 'transparent'
+        },
+        title: {
+            text: null
+        },
+        credits: {
+            enabled: false
+        },
+        xAxis: {
+            type: 'datetime',
+            labels: {
+                format: '{value:%d/%m}'
+            }
+        },
+        yAxis: {
+            title: {
+                text: 'Κατανάλωση Ενέργειας (kWh)'
+            }
+        },
+        series: [{
+            name: 'Ενέργεια',
+            data: chartData.energy,
+            color: '#008000'
+        }],
+        tooltip: {
+            formatter: function() {
+                return '<b>' + Highcharts.dateFormat('%d/%m/%Y', this.x) + '</b><br/>' +
+                       'Ενέργεια: <b>' + this.y.toLocaleString() + ' kWh</b>';
+            }
+        },
+        legend: {
+            enabled: false
+        }
+    });
+}
+
+function getTotalSeasonData() {
+    if (currentStation === 'ALL') {
+        return getAllStationsData();
+    }
+    
+    const availableMonths = ['03', '07', '08', '09', '10'];
+    let combinedData = [];
+    
+    availableMonths.forEach(month => {
+        if (stationData[currentStation] && stationData[currentStation][month]) {
+            combinedData = combinedData.concat(stationData[currentStation][month]);
+        }
+    });
+    
+    const flowData = combinedData.map(item => [new Date(item.date).getTime(), item.flow]);
+    const energyData = combinedData.map(item => [new Date(item.date).getTime(), item.energy]);
+    return { flow: flowData, energy: energyData };
+}
+
+function getDailyData() {
+    if (currentStation === 'ALL') {
+        return getAllStationsData();
+    }
+    
+    if (currentMonth === 'total') {
+        return getTotalSeasonData();
+    }
+    const currentData = stationData[currentStation][currentMonth] || [];
+    const flowData = currentData.map(item => [new Date(item.date).getTime(), item.flow]);
+    const energyData = currentData.map(item => [new Date(item.date).getTime(), item.energy]);
+    return { flow: flowData, energy: energyData };
+}
+
+function getCumulativeData() {
+    let cumulativeFlow = 0;
+    let cumulativeEnergy = 0;
+    let currentData = [];
+    
+    if (currentStation === 'ALL') {
+        const allData = getAllStationsData();
+        // Convert back to the expected format for cumulative calculation
+        const flowMap = new Map(allData.flow.map(([timestamp, flow]) => [timestamp, flow]));
+        const energyMap = new Map(allData.energy.map(([timestamp, energy]) => [timestamp, energy]));
+        
+        const timestamps = Array.from(new Set([...allData.flow.map(([t]) => t), ...allData.energy.map(([t]) => t)])).sort();
+        currentData = timestamps.map(timestamp => ({
+            date: new Date(timestamp).toISOString().split('T')[0],
+            flow: flowMap.get(timestamp) || 0,
+            energy: energyMap.get(timestamp) || 0
+        }));
+    } else {
+        if (currentMonth === 'total') {
+            const availableMonths = ['03', '07', '08', '09', '10'];
+            availableMonths.forEach(month => {
+                if (stationData[currentStation] && stationData[currentStation][month]) {
+                    currentData = currentData.concat(stationData[currentStation][month]);
+                }
+            });
+        } else {
+            currentData = stationData[currentStation][currentMonth] || [];
+        }
+    }
+    
+    const flowData = currentData.map(item => {
+        cumulativeFlow += item.flow;
+        return [new Date(item.date).getTime(), cumulativeFlow];
+    });
+    
+    const energyData = currentData.map(item => {
+        cumulativeEnergy += item.energy;
+        return [new Date(item.date).getTime(), cumulativeEnergy];
+    });
+    
+    return { flow: flowData, energy: energyData };
+}
+
+function updateStatistics() {
+    let currentData = [];
+    let isTotal = currentMonth === 'total';
+    
+    if (currentStation === 'ALL') {
+        const allStations = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7'];
+        const availableMonths = isTotal ? ['03', '07', '08', '09', '10'] : [currentMonth];
+        
+        allStations.forEach(station => {
+            availableMonths.forEach(month => {
+                if (stationData[station] && stationData[station][month]) {
+                    currentData = currentData.concat(stationData[station][month]);
+                }
+            });
+        });
+    } else {
+        if (isTotal) {
+            const allMonths = ['03', '07', '08', '09', '10'];
+            allMonths.forEach(month => {
+                if (stationData[currentStation][month]) {
+                    currentData = currentData.concat(stationData[currentStation][month]);
+                }
+            });
+        } else {
+            currentData = stationData[currentStation][currentMonth] || [];
+        }
+    }
+    
+    const totalFlow = currentData.reduce((sum, item) => sum + item.flow, 0);
+    const totalEnergy = currentData.reduce((sum, item) => sum + item.energy, 0);
+    const avgFlow = currentData.length > 0 ? Math.round(totalFlow / currentData.length) : 0;
+    const avgEnergy = currentData.length > 0 ? Math.round(totalEnergy / currentData.length) : 0;
+    
+    // Update labels based on selection
+    if (isTotal) {
+        document.getElementById('stats-flow-label').textContent = 'Συνολική Ροή Αρδ. Περιόδου';
+        document.getElementById('stats-energy-label').textContent = 'Συνολική Ενέργεια Αρδ. Περιόδου';
+    } else {
+        document.getElementById('stats-flow-label').textContent = 'Συνολική Ροή Μήνα';
+        document.getElementById('stats-energy-label').textContent = 'Συνολική Ενέργεια Μήνα';
+    }
+    
+    document.getElementById('monthly-total-flow').textContent = totalFlow.toLocaleString() + ' m³';
+    document.getElementById('monthly-total-energy').textContent = totalEnergy.toLocaleString() + ' kWh';
+    document.getElementById('avg-daily-flow').textContent = avgFlow.toLocaleString() + ' m³';
+    document.getElementById('avg-daily-energy').textContent = avgEnergy.toLocaleString() + ' kWh';
+}
+
+function getAllStationsData() {
+    const allStations = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7'];
+    const availableMonths = currentMonth === 'total' ? ['03', '07', '08', '09', '10'] : [currentMonth];
+    
+    // Create a map to aggregate data by date
+    const dateMap = new Map();
+    
+    allStations.forEach(station => {
+        availableMonths.forEach(month => {
+            if (stationData[station] && stationData[station][month]) {
+                stationData[station][month].forEach(item => {
+                    const dateKey = item.date;
+                    if (!dateMap.has(dateKey)) {
+                        dateMap.set(dateKey, { date: dateKey, flow: 0, energy: 0 });
+                    }
+                    const existing = dateMap.get(dateKey);
+                    existing.flow += item.flow;
+                    existing.energy += item.energy;
+                });
+            }
+        });
+    });
+    
+    // Convert map to array and sort by date
+    const combinedData = Array.from(dateMap.values()).sort((a, b) => new Date(a.date) - new Date(b.date));
+    
+    const flowData = combinedData.map(item => [new Date(item.date).getTime(), item.flow]);
+    const energyData = combinedData.map(item => [new Date(item.date).getTime(), item.energy]);
+    return { flow: flowData, energy: energyData };
+}
+
+document.getElementById('toggle-cumulative').addEventListener('click', function() {
+    currentView = currentView === 'daily' ? 'cumulative' : 'daily';
+    this.innerHTML = currentView === 'daily' ? 
+        '<i class="fa-solid fa-chart-line mr-2"></i>Αθροιστικά' : 
+        '<i class="fa-solid fa-chart-bar mr-2"></i>Ημερήσια';
+    
+    createFlowChart();
+    createEnergyChart();
+});
+
+document.getElementById('toggle-energy-cumulative').addEventListener('click', function() {
+    currentEnergyView = currentEnergyView === 'daily' ? 'cumulative' : 'daily';
+    this.innerHTML = currentEnergyView === 'daily' ? 
+        '<i class="fa-solid fa-chart-line mr-2"></i>Αθροιστικά' : 
+        '<i class="fa-solid fa-chart-bar mr-2"></i>Ημερήσια';
+    
+    createEnergyChart();
+});
+
+document.querySelectorAll('.pump-station-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.pump-station-btn').forEach(b => {
+            b.className = 'pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium';
+        });
+        this.className = 'pump-station-btn w-full text-left px-4 py-3 rounded-lg bg-material-blue text-white font-medium';
+        currentStation = this.dataset.station;
+        
+        const stationTitle = currentStation === 'ALL' ? 'Σύνολο Αντλιοστασίων' : `Αντλιοστάσιο ${currentStation}`;
+        document.querySelector('#charts-area h2').textContent = `Συνολική Ροή Νερού - ${stationTitle}`;
+        
+        // Reset to total view when switching stations
+        currentMonth = 'total';
+        document.getElementById('month-select').value = 'total';
+        
+        createFlowChart();
+        createEnergyChart();
+        updateStatistics();
+        calculateNRW();
+    });
+});
+
+document.getElementById('consumption-percent').addEventListener('input', calculateNRW);
+document.getElementById('consumption-absolute').addEventListener('input', calculateNRW);
+
+document.getElementById('month-select').addEventListener('change', function() {
+    currentMonth = this.value;
+    createFlowChart();
+    createEnergyChart();
+    updateStatistics();
+    calculateNRW();
+});
+
+function calculateNRW() {
+    const percent = parseFloat(document.getElementById('consumption-percent').value) || 0;
+    const absolute = parseFloat(document.getElementById('consumption-absolute').value) || 0;
+    
+    let totalFlow = 0;
+    
+    if (currentStation === 'ALL') {
+        const allStations = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7'];
+        const availableMonths = currentMonth === 'total' ? ['03', '07', '08', '09', '10'] : [currentMonth];
+        
+        allStations.forEach(station => {
+            availableMonths.forEach(month => {
+                if (stationData[station] && stationData[station][month]) {
+                    totalFlow += stationData[station][month].reduce((sum, item) => sum + item.flow, 0);
+                }
+            });
+        });
+    } else {
+        if (currentMonth === 'total') {
+            const allMonths = ['03', '07', '08', '09', '10'];
+            allMonths.forEach(month => {
+                if (stationData[currentStation][month]) {
+                    totalFlow += stationData[currentStation][month].reduce((sum, item) => sum + item.flow, 0);
+                }
+            });
+        } else {
+            const currentData = stationData[currentStation][currentMonth] || [];
+            totalFlow = currentData.reduce((sum, item) => sum + item.flow, 0);
+        }
+    }
+    
+    let nrw;
+    if (absolute > 0) {
+        nrw = ((totalFlow - absolute) / totalFlow) * 100;
+    } else {
+        nrw = 100 - percent;
+    }
+    
+    document.getElementById('nrw-result').textContent = nrw.toFixed(1) + '%';
+}
+
+function initializeCharts() {
+    createFlowChart();
+    createEnergyChart();
+}
+
+calculateNRW();
+updateStatistics();
+</script>
+
+
+</body></html>
